@@ -1,0 +1,38 @@
+version: '3.9'
+
+services:
+  # 1. Сервис базы данных
+  postgres:
+    image: postgres:15-alpine
+    container_name: budget_postgres
+    environment:
+      POSTGRES_USER: postgres # 👈 Логин для подключения
+      POSTGRES_PASSWORD: admin # 👈 Пароль
+      POSTGRES_DB: budget_db # 👈 Имя базы данных
+    ports:
+      - '5433:5432' # 👈 Проброс порта на localhost
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 2. Сервис Redis
+  redis:
+    image: redis:7-alpine
+    container_name: budget_redis
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+  redis_data:
