@@ -6,6 +6,8 @@ import { User } from './user/entities/user.entity';
 import { TelegramModule } from './telegram/telegram.module';
 import { RoomModule } from './room/room.module';
 import { Room } from './room/entities/room.entity';
+import { RoomMemberModule } from './room-member/room-member.module';
+import { RoomMember } from './room-member/entities/room-member.entity';
 
 @Module({
   imports: [
@@ -19,7 +21,7 @@ import { Room } from './room/entities/room.entity';
         return {
           type: 'postgres',
           url: configService.get('DATABASE_URL'),
-          entities: [User, Room],
+          entities: [User, Room, RoomMember],
           synchronize: true, // только для разработки
         };
       },
@@ -28,6 +30,7 @@ import { Room } from './room/entities/room.entity';
     UserModule,
     TelegramModule,
     RoomModule,
+    RoomMemberModule,
   ],
 })
 export class AppModule {}

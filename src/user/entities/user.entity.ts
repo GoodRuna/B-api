@@ -11,7 +11,7 @@ export class User implements IUser {
   @PrimaryGeneratedColumn()
   id!: number;
 
-  @Column({ unique: true })
+  @Column({ unique: true, type: 'bigint' })
   telegramId!: number;
 
   @Column({ unique: true })

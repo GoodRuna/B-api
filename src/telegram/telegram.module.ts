@@ -4,6 +4,7 @@ import { ConfigService } from '@nestjs/config';
 import { TelegramService } from './telegram.service';
 import { UserModule } from '../user/user.module';
 import { RoomModule } from '../room/room.module';
+import { RoomMemberModule } from '../room-member/room-member.module';
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { RoomModule } from '../room/room.module';
     }),
     UserModule,
     RoomModule,
+    RoomMemberModule,
   ],
   providers: [TelegramService],
 })

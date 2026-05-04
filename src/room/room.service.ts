@@ -20,7 +20,7 @@ export class RoomService {
     return this.roomRepository.findById(id);
   }
 
-  async getUserRooms(ownerId: number): Promise<IRoom[] | null> {
+  async getUserRooms(ownerId: number): Promise<IRoom[]> {
     return this.roomRepository.findByOwnerId(ownerId);
   }
 }
