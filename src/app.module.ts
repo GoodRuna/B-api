@@ -4,6 +4,8 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from './user/entities/user.entity';
 import { TelegramModule } from './telegram/telegram.module';
+import { RoomModule } from './room/room.module';
+import { Room } from './room/entities/room.entity';
 
 @Module({
   imports: [
@@ -17,7 +19,7 @@ import { TelegramModule } from './telegram/telegram.module';
         return {
           type: 'postgres',
           url: configService.get('DATABASE_URL'),
-          entities: [User],
+          entities: [User, Room],
           synchronize: true, // только для разработки
         };
       },
@@ -25,6 +27,7 @@ import { TelegramModule } from './telegram/telegram.module';
     }),
     UserModule,
     TelegramModule,
+    RoomModule,
   ],
 })
 export class AppModule {}
