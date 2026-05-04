@@ -5,6 +5,7 @@ import { UserService } from '../user/user.service';
 import { IUser } from '../user/interfaces/user.model.interfaces';
 import { RoomService } from '../room/room.service';
 import { RoomMemberService } from '../room-member/room-member.service';
+import { CategoryService } from '../category/category.service';
 
 @Injectable()
 export class TelegramService {
@@ -13,6 +14,7 @@ export class TelegramService {
     private readonly userService: UserService,
     private readonly roomService: RoomService,
     private readonly roomMemberService: RoomMemberService,
+    private readonly categoryService: CategoryService,
   ) {
     this.setupHandlers();
   }
@@ -159,6 +161,60 @@ export class TelegramService {
         .map((m) => `- ID пользователя: ${m.userId}`)
         .join('\n');
       await ctx.reply(`Участники комнаты:\n${list}`);
+    });
+    this.bot.command('categories', async (ctx) => {
+      const from = ctx.from;
+      if (!from) return;
+      const user = await this.userService.findByTelegramId(from.id);
+      if (!user) {
+        await ctx.reply('Сначала /start');
+        return;
+      }
+      const membership = await this.roomMemberService.getRoomForUser(user.id);
+      if (!membership) {
+        await ctx.reply('Вы не состоите ни в одной комнате');
+        return;
+      }
+      const categories = await this.categoryService.getCategoriesForRoom(
+        membership.roomId,
+      );
+      const list = categories
+        .map((c) => `- ${c.name}${c.isPredefined ? ' (общая)' : ''}`)
+        .join('\n');
+      await ctx.reply(`📂 Категории:\n${list}`);
+    });
+    this.bot.command('add_category', async (ctx) => {
+      const from = ctx.from;
+      if (!from) return;
+      const user = await this.userService.findByTelegramId(from.id);
+      if (!user) {
+        await ctx.reply('Сначала /start');
+        return;
+      }
+      const membership = await this.roomMemberService.getRoomForUser(user.id);
+      if (!membership) {
+        await ctx.reply('Вы не состоите ни в одной комнате');
+        return;
+      }
+      const args = ctx.message.text.split(' ');
+      args.shift();
+      const name = args.join(' ');
+      if (!name) {
+        await ctx.reply(
+          'Укажите название категории. Пример: /add_category Кафе',
+        );
+        return;
+      }
+      try {
+        const category = await this.categoryService.createRoomCategory(
+          membership.roomId,
+          name,
+        );
+        await ctx.reply(`✅ Категория "${category.name}" создана`);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : 'Ошибка';
+        await ctx.reply(`❌ ${message}`);
+      }
     });
   }
 }

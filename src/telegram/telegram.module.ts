@@ -5,6 +5,7 @@ import { TelegramService } from './telegram.service';
 import { UserModule } from '../user/user.module';
 import { RoomModule } from '../room/room.module';
 import { RoomMemberModule } from '../room-member/room-member.module';
+import { CategoryModule } from '../category/category.module';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { RoomMemberModule } from '../room-member/room-member.module';
     UserModule,
     RoomModule,
     RoomMemberModule,
+    CategoryModule,
   ],
   providers: [TelegramService],
 })

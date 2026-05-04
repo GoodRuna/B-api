@@ -8,6 +8,8 @@ import { RoomModule } from './room/room.module';
 import { Room } from './room/entities/room.entity';
 import { RoomMemberModule } from './room-member/room-member.module';
 import { RoomMember } from './room-member/entities/room-member.entity';
+import { CategoryModule } from './category/category.module';
+import { Category } from './category/entities/category.entity';
 
 @Module({
   imports: [
@@ -21,7 +23,7 @@ import { RoomMember } from './room-member/entities/room-member.entity';
         return {
           type: 'postgres',
           url: configService.get('DATABASE_URL'),
-          entities: [User, Room, RoomMember],
+          entities: [User, Room, RoomMember, Category],
           synchronize: true, // только для разработки
         };
       },
@@ -31,6 +33,7 @@ import { RoomMember } from './room-member/entities/room-member.entity';
     TelegramModule,
     RoomModule,
     RoomMemberModule,
+    CategoryModule,
   ],
 })
 export class AppModule {}
